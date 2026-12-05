@@ -82,6 +82,7 @@ docker compose ps
 
 Run `docker compose ps` again after about 20 seconds. The status should change from `starting` to `healthy`. The database is bound to `127.0.0.1` only, so it is not reachable from other machines on your network.
 
+Run this only after `docker compose ps` shows `healthy`.
 ### 3. Verify the connection
 
 Use the user and database names from your `.env` (the values from the template are shown):
