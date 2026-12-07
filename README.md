@@ -50,6 +50,8 @@ Only the source system is implemented so far. Everything else is planned in the 
 
 [Olist Brazilian E-Commerce dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce): about 100k orders across 9 related tables (2016 to 2018). A simulator will replay the history one business day at a time so the pipeline behaves like a live daily system.
 
+The source database structure is documented in [docs/source-schema.md](docs/source-schema.md).
+
 ## Getting started
 
 ### Prerequisites
