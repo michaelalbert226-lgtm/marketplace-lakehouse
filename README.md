@@ -2,7 +2,7 @@
 
 An end-to-end data engineering project that ingests e-commerce data from multiple source types, processes it through a medallion lakehouse on Delta Lake, and serves tested, analytics-ready models built with dbt. Orchestrated with Airflow and designed to run fully locally for free, with an optional cloud deployment on AWS and Databricks.
 
-> **Status:** In development (Phase 2 of 9: Injestion). See the [roadmap](#roadmap).
+> **Status:** In development (Phase 2 of 9: Ingestion). See the [roadmap](#roadmap).
 
 ## Business problem
 
