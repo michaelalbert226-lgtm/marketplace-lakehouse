@@ -160,8 +160,8 @@ processing), `tests/`, `airflow/dags/`, `dbt/`, `infra/terraform/`, `docker/`,
 
 | Phase | Scope | Status |
 |---|---|---|
-| 1 | Foundation: repo, Postgres source system, dataset load | In progress |
-| 2 | Ingestion: Python extractors, tests | Planned |
+| 1 | Foundation: repo, Postgres source system, dataset load | Done |
+| 2 | Ingestion: Python extractors, tests | In Progress |
 | 3 | Orchestration: Airflow DAGs, backfills | Planned |
 | 4 | Storage: object-storage landing zone, secrets handling | Planned |
 | 5 | Lakehouse: bronze and silver with PySpark and Delta | Planned |
