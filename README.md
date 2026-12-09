@@ -2,7 +2,7 @@
 
 An end-to-end data engineering project that ingests e-commerce data from multiple source types, processes it through a medallion lakehouse on Delta Lake, and serves tested, analytics-ready models built with dbt. Orchestrated with Airflow and designed to run fully locally for free, with an optional cloud deployment on AWS and Databricks.
 
-> **Status:** In development (Phase 1 of 9: Foundation). See the [roadmap](#roadmap).
+> **Status:** In development (Phase 2 of 9: Injestion). See the [roadmap](#roadmap).
 
 ## Business problem
 
@@ -160,8 +160,8 @@ processing), `tests/`, `airflow/dags/`, `dbt/`, `infra/terraform/`, `docker/`,
 
 | Phase | Scope | Status |
 |---|---|---|
-| 1 | Foundation: repo, Postgres source system, dataset load | In progress |
-| 2 | Ingestion: Python extractors, tests | Planned |
+| 1 | Foundation: repo, Postgres source system, dataset load | Done |
+| 2 | Ingestion: Python extractors, tests | In progress |
 | 3 | Orchestration: Airflow DAGs, backfills | Planned |
 | 4 | Storage: object-storage landing zone, secrets handling | Planned |
 | 5 | Lakehouse: bronze and silver with PySpark and Delta | Planned |
