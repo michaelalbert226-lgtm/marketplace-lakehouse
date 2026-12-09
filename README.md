@@ -48,7 +48,7 @@ Only the source system is implemented so far. Everything else is planned in the 
 
 ## Data source
 
-[Olist Brazilian E-Commerce dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce): about 100k orders across 9 related tables (2016 to 2018). A simulator will replay the history one business day at a time so the pipeline behaves like a live daily system.
+[Olist Brazilian E-Commerce dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce): about 100k orders across 9 related files, 6 of which are loaded into the source database and 3 of which stay as CSV drops (2016 to 2018). A simulator will replay the history one business day at a time so the pipeline behaves like a live daily system.
 
 The source database structure is documented in [docs/source-schema.md](docs/source-schema.md).
 
@@ -95,7 +95,25 @@ docker compose exec postgres psql -U marketplace_user -d marketplace -c "SELECT 
 
 A successful run prints a line starting with `PostgreSQL 16`.
 
-### 4. Stop
+### 4. Load the data
+
+Download the [Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
+(free Kaggle account) and extract the 9 CSV files into `data/raw/`. Then run the loader:
+
+```powershell
+# Windows PowerShell
+Get-Content scripts\load_data.sql | docker compose exec -T postgres psql -v ON_ERROR_STOP=1 -U marketplace_user -d marketplace
+```
+
+```bash
+# macOS / Linux
+docker compose exec -T postgres psql -v ON_ERROR_STOP=1 -U marketplace_user -d marketplace < scripts/load_data.sql
+```
+
+You should see six `COPY` lines (99441, 3095, 32951, 99441, 112650, 103886 rows). The
+loader is a full refresh in a single transaction, so it is safe to re-run.
+
+### 5. Stop
 
 ```bash
 docker compose down      # removes the container and network, KEEPS your data
